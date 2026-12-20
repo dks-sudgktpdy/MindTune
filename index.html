@@ -160,55 +160,63 @@ h2 { font-size: 19px; }
   .app { margin: 20px auto; min-height: calc(100vh - 40px); border: 1px solid #e0d3c6; border-radius: 12px; }
 }
 
+
+/* Larger mood selection buttons */
+.mood-grid { gap: 12px; }
+.mood { min-height: 90px; padding: 14px; gap: 10px; font-size: 20px; }
+.mood-icon { width: 40px; height: 40px; flex: 0 0 40px; }
+.mood-icon svg { width: 26px; height: 26px; }
+.heart-input-row { display: flex; align-items: center; gap: 8px; margin: 12px 0; }
+.heart-input-row #heart { width: 90px; min-width: 0; border: 1px solid #d6c5b6; border-radius: 8px; padding: 8px; background: #fffaf4; }
+.check { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.suggestion .action { width: 100%; }
+@media (max-width: 360px) {
+  .mood { min-height: 76px; padding: 8px; gap: 6px; font-size: 17px; }
+  .mood-icon { width: 32px; height: 32px; flex-basis: 32px; }
+}
 </style>
 <script src="app.js" defer></script>
-<script src="journal.js" defer></script>
+
 </head>
 <body>
 <main class="app">
 <header class="topbar">
   <button class="brand" id="brand" aria-label="MindTune 홈"><span class="brand-icon" id="brand-icon"></span><span>MindTune</span></button>
-  <button class="header-tag" id="history-open" type="button">지난 기록 보기</button>
+  
 </header>
 <section id="home" class="screen">
   <div class="intro">
-    <p class="eyebrow">학교 발표용 프로토타입</p>
+    
     <h1>오늘 기분은<br>어떠신가요?</h1>
-    <p>감정을 선택하면 어울리는 한국 노래를 추천해요.</p>
+    <p>감정을 선택하면 어울리는 노래를 추천해요.</p>
   </div>
 
   <div class="section-heading"><h2>감정 선택</h2><span>하나를 골라주세요</span></div>
   <div id="moods" class="mood-grid"></div>
-  <section class="journal-panel" aria-labelledby="journal-title">
-    <div class="section-heading"><h2 id="journal-title">오늘의 감정 기록</h2><span id="today-label"></span></div>
-    <p class="journal-hint">오늘의 마음과 스트레스를 직접 기록해요.</p>
-    <form id="journal-form">
-      <label for="journal-mood">오늘의 감정</label>
-      <select id="journal-mood" required><option value="">감정을 선택하세요</option></select>
-      <label for="stress">스트레스 정도 <strong id="stress-value">3 / 5</strong></label>
-      <input type="range" id="stress" min="1" max="5" step="1" value="3">
-      <div class="range-labels"><span>낮음</span><span>높음</span></div>
-      <label for="heart">심박수 <span class="optional">선택</span></label>
-      <div class="heart-field"><input id="heart" type="number" min="1" max="300" step="1" inputmode="numeric" placeholder="예: 82"><span>회 / 분</span></div>
-      <label class="check"><input id="rested" type="checkbox"> 10분 이상 쉰 뒤 측정했어요</label>
-      <p class="journal-hint">심박수는 직접 입력해요. 휴식 중 측정한 값으로 음악을 제안할 수 있어요.</p>
-      <button class="action primary save" type="submit">오늘 기록 저장</button>
-      <p id="journal-status" role="status"></p>
-    </form>
+  <section class="journal-panel" aria-labelledby="heart-title">
+    <h2 id="heart-title">심박수 입력</h2>
+    <p class="journal-hint">휴식 중 측정한 심박수를 직접 입력해요.</p>
+    <div class="heart-input-row">
+      <label for="heart">심박수</label>
+      <input id="heart" type="number" min="1" max="300" step="1" inputmode="numeric" placeholder="예: 82">
+      <span>회/분</span>
+    </div>
+    <label class="check"><input id="rested" type="checkbox"> 10분 이상 쉰 뒤 측정했어요</label>
     <div id="heart-suggestion" class="suggestion" hidden>
-      <strong>잠시 편안한 음악을 들어볼까요?</strong>
-      <p>휴식 중 입력한 심박수가 100회/분을 넘었어요. 다시 쉬고 측정해 보세요. 계속 높으면 보호자나 의료진에게 알려주세요.</p>
+      <strong>편안한 음악을 들어볼까요?</strong>
+      <p>휴식 중 입력한 값이 100회/분을 넘었어요. 계속 높으면 보호자나 의료진에게 알려주세요.</p>
       <button id="calm-music" class="action secondary" type="button">안정 음악 추천 보기</button>
     </div>
-    <p class="privacy-note">기록은 이 브라우저에 저장돼요. 심박수만으로 스트레스를 판단할 수 없어요. 가슴 통증, 호흡 곤란, 실신 등이 있으면 즉시 주변 어른에게 알리고 응급 도움을 요청하세요.</p>
+
   </section>
+
   <section class="planned">
     <h2>향후 개발 예정</h2>
     <p>현재는 기본 기능을 시연하는 버전이에요.</p>
     <ul>
       <li>기기 센서를 이용한 자동 심박수 측정</li>
       <li>앱 안에서 음악 재생</li>
-      <li>여러 기기에서 감정 기록 동기화</li>
+
     </ul>
   </section>
 
@@ -235,19 +243,23 @@ h2 { font-size: 19px; }
     <p id="feedback" role="status" aria-live="polite"></p>
   </section>
 </section>
-<section id="history" class="screen" hidden>
-  <button class="back" id="history-back"><span class="back-icon"></span> 홈으로</button>
-  <div class="eyebrow"><span class="dot"></span> 감정 기록</div>
-  <h1 class="result-title">지난 기록 보기</h1>
-  <p class="subtext">내가 기록한 마음의 변화를 살펴봐요.</p>
-  <section class="chart-panel">
-    <h2>스트레스 변화 그래프</h2>
-    <p class="journal-hint">최근 7일 · 직접 기록한 스트레스 1~5점</p>
-    <div id="stress-chart"></div>
-  </section>
-  <section class="history-panel"><h2>감정 기록</h2><div id="history-list"></div></section>
-</section>
-
 </main>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const heart = document.getElementById('heart');
+  const rested = document.getElementById('rested');
+  const suggestion = document.getElementById('heart-suggestion');
+  function updateSuggestion() {
+    const value = Number(heart.value);
+    suggestion.hidden = !(Number.isInteger(value) && value > 100 && value <= 300 && rested.checked);
+  }
+  heart.addEventListener('input', updateSuggestion);
+  rested.addEventListener('change', updateSuggestion);
+  document.getElementById('calm-music').addEventListener('click', function () {
+    showMood(moods.find(function (m) { return m.id === 'calm'; }), false);
+    document.getElementById('result-sub').textContent = '휴식 중 입력한 심박수를 참고해 안정 음악을 골랐어요.';
+  });
+});
+</script>
 </body>
 </html>
